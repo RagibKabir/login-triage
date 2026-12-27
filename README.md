@@ -6,13 +6,29 @@ This is a walkthrough of the simulated login case in my [Cyber Academy](https://
 
 ## Timeline
 
-| Lab time | Account | Source IP | Event |
-| --- | --- | --- | --- |
-| 09:41:05 | sam | 192.0.2.7 | Login failed |
-| 09:41:18 | sam | 192.0.2.7 | Login failed |
-| 09:41:22 | sam | 192.0.2.7 | Login failed |
-| 09:41:36 | sam | 192.0.2.7 | Password accepted |
-| 09:42:03 | sam | 192.0.2.7 | MFA approved |
+![Three failed logins over 17 seconds, password accepted 14 seconds later and MFA approved after another 27 seconds.](timeline.svg)
+
+[View the five simulated authentication records](authentication.csv)
+
+<details>
+<summary>Reproduce the timing with Python</summary>
+
+The [CSV](authentication.csv) contains the five events from the exercise. The [replay script](replay.py) calculates the gaps between events for one account and source IP on the same lab day. It cannot establish who signed in.
+
+Download both files to the same folder. From that folder, run `python replay.py` with Python 3.9 or later. No extra packages are required.
+
+```text
+09:41:05  + 0s  Login failed
+09:41:18  +13s  Login failed
+09:41:22  + 4s  Login failed
+09:41:36  +14s  Password accepted
+09:42:03  +27s  MFA approved
+Failed logins: 3
+First to last failure: 17s
+Total elapsed: 58s
+```
+
+</details>
 
 ## What caught my attention
 

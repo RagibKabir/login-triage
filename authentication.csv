@@ -1,0 +1,6 @@
+lab_time,account,source_ip,event
+09:41:05,sam,192.0.2.7,Login failed
+09:41:18,sam,192.0.2.7,Login failed
+09:41:22,sam,192.0.2.7,Login failed
+09:41:36,sam,192.0.2.7,Password accepted
+09:42:03,sam,192.0.2.7,MFA approved
